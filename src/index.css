@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fff7ed;
+  --color-brand: #ea580c;
+  --color-ink: #1f2937;
+}
+
+body {
+  background-color: #fff7ed;
+  color: #1f2937;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+.btn-primary {
+  border-radius: 0.5rem;
+  background-color: #ea580c;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+}
+.btn-primary:hover { background-color: #c2410c; }
+.btn-primary:disabled { opacity: 0.5; }
+
+.btn-secondary {
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  background-color: #fff;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #334155;
+}
+.btn-secondary:hover { border-color: #ea580c; }
+.btn-secondary:disabled { opacity: 0.5; }
+
+.btn-danger {
+  border-radius: 0.5rem;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #b91c1c;
+}
+.btn-danger:hover { border-color: #b91c1c; }
+.btn-danger:disabled { opacity: 0.5; }
+
+.input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #cbd5e1;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  background: #fff;
+}
+.input:focus { outline: 2px solid #ea580c; outline-offset: 0; border-color: #ea580c; }
+
+/* WhatsApp-style chat bubble for job status updates */
+.wa-bubble {
+  background: #dcf8c6;
+  border-radius: 0.75rem;
+  border-top-right-radius: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  max-width: 26rem;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+}
+.wa-bubble-in {
+  background: #fff;
+  border-radius: 0.75rem;
+  border-top-left-radius: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  max-width: 26rem;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.08);
+}
+
+/* ---------- Print: only the bill export prints ---------- */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #fff;
+    color: #000;
+  }
+  .no-print { display: none !important; }
+}
